@@ -1,0 +1,12 @@
+// data controller mai pahuchne se pehle use validate krna chaiye 
+
+// controller mai hi heavy operations chalte hai , heavy operations matlab datanase se interact krna 
+
+// database se interact krna heavy operations mai ata hai , uski hume cost pay krni pad ti hai 
+
+// agar galat req controller tak pahuch gayi toh database tak galat data ja sakta hai 
+
+// u need to install the package -> npm i express-validator 
+
+
+// middleware ko aap kabhi call nahi krte , req aati hai to woh automatically call ho jate hai 
