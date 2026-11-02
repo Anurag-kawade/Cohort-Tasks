@@ -1,0 +1,9 @@
+// io => jaha per bhi socket.io mai io dikhega iska matlab hai ki server
+
+// socket => jaha per bhi socket.io mai socket dikhega iska matlab hai ki single user ki bat ho rahi hai 
+
+// io => server
+// socket => single user
+
+// on => event ko listen krna 
+// emit => event ko fire krna 
