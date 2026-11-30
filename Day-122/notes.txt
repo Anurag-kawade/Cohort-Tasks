@@ -1,0 +1,1 @@
+npm i readline-sync  => for taking input from terminal
