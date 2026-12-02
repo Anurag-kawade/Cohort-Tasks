@@ -1,1 +1,4 @@
 npm i readline-sync  => for taking input from terminal
+
+langchain helps to commnicate with the ai service provider , we need to install the package [npm i langchain]
+also we need to install the package of the asp of which we are using , ex. if we using gemini , gpt ,etc we also need to download their packages 
