@@ -1,6 +1,20 @@
-import "dotenv/config"
+import "dotenv/config";
 import readline from "readline";
 import { ChatMistralAI } from "@langchain/mistralai";
+import { HumanMessage } from "@langchain/core/messages";
+import { tool, createAgent } from "langchain";
+import { sendEmail } from "./mail.service.js";
+import * as z from "zod";
+
+const emailTool = tool(sendEmail, {
+  name: "emailTool",
+  description: "Use this tool to send an email",
+  schema: z.object({
+    to: z.string().describe("The recipient's email address"),
+    html: z.string().describe("The HTML content of the email"),
+    subject: z.string().describe("The subject of the email"),
+  }),
+});  
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -8,29 +22,25 @@ const rl = readline.createInterface({
 });
 
 const model = new ChatMistralAI({
-model: "mistral-small-latest",
+  model: "mistral-small-latest",
 });
 
-const response = await model.invoke("What is the capital of Maharashtra?")
+const agent = createAgent({
+  model,
+  tools:[emailTool]
+})
 
-console.log(response.text)
-// rl.question("what is your name? ",(name)=>{
-//     console.log(`Hello ${name}!`);
-//     rl.close();
-// })
+const messages = [];
 
-// function askQuestion(question) {
-//   return new Promise((resolve) => {
-//     rl.question(question, (answer) => {
-//       resolve(answer);
-//     });
-//   });
-// }
+while (true) {
+  const userInput = await rl.question("\x1b[32mYou:\x1b[0m ");
 
-// async function main() {
-//   const name = await askQuestion("Enter your name:");
-//   console.log(`Hello,${name}!`)
+  messages.push(new HumanMessage(userInput));
 
-//   rl.close();
-// }
-// main();
+  const response = await agent.invoke({ messages });
+
+  messages.push(...response.messages);
+
+  console.log(response.messages);
+}
+
